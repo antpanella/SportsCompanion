@@ -1820,7 +1820,7 @@ body.ufc #bets{flex:none}
 
 /* Bump on every change. Shown on the start screen and in Settings so you can
    tell at a glance whether the browser is running the file you just uploaded. */
-var BUILD = 'build 2026-12-13a';
+var BUILD = 'build 2026-12-07b';
 
 /* One page, two leagues. ?league=cfb (college.html forwards there) makes this
    the Saturday Board: ESPN's college feed, its own settings, bets and
@@ -2971,8 +2971,6 @@ function side(c){
     color: '#' + (t.color || '333333'),
     alt: '#' + (t.alternateColor || 'ffffff'),
     score: parseInt(c.score, 10) || 0,
-    // points by quarter, for a 1Q or 1H bet: [7, 7, ...]
-    qs: (c.linescores || []).map(function(x){ return +(x.value !== undefined ? x.value : x.displayValue) || 0; }),
     rec: rec,
     // college only: the poll ranking (ESPN sends 99 for unranked), conference and the other names a bet may use
     rank: CFB && c.curatedRank && +c.curatedRank.current >= 1 && +c.curatedRank.current <= 25 ? +c.curatedRank.current : 0,
@@ -3524,8 +3522,7 @@ function bsLeg(leg, ls){
     // Anthony, 6 Dec: a bar filling left to right reads at a glance where 10/70 doesn't
     out.t = String(ls.cur || 0); out.tgt = tgt;
     out.pct = Math.min(100, (ls.cur || 0) / Math.max(1, tgt) * 100);
-  } else if (leg.type === 'td' && leg.min > 1) out.t = (ls.cur || 0) + ' of ' + leg.min + ' TDs';
-  else if (leg.type === 'td' || leg.type === 'ftd') out.t = 'no TD yet';
+  } else if (leg.type === 'td' || leg.type === 'ftd') out.t = 'no TD yet';
   out.tone = sweating(leg, ls) ? 'sweat' : (leg.type === 'td' || leg.type === 'ftd') ? '' : ls.good ? 'good' : 'bad';
   return out;
 }
@@ -3553,7 +3550,7 @@ var SLIP_PROMPT = [
   'Turn the sportsbook bet slip in my screenshot (I\u2019m attaching it) into text for my sports board. Reply with ONLY the bet lines in one code block.',
   'Rules:',
   '- One bet per line. A parlay or SGP is one line with the legs joined by " + ", optional prefix "SGP (3 legs)". Odds and stake go at the end if shown: +475 $10',
-  '- Football: KC ML / LAR +3.5 / J. Downs 50+ rec yds / K. Walker under 70.5 rush yds / R. Rice anytime TD / R. Rice 2+ TDs / K. Walker first TD / LAR 1Q -0.5 / KC 1H ML. Team abbreviations, Washington is WSH.',
+  '- Football: KC ML / LAR +3.5 / J. Downs 50+ rec yds / K. Walker under 70.5 rush yds / R. Rice anytime TD / K. Walker first TD. Team abbreviations, Washington is WSH.',
   '- A game total MUST name both teams: KC/LAR o44.5 (a bare "Over 44.5" is rejected and breaks a parlay).',
   '- College: ESPN abbreviation or school name (Miami FL -3), never a mascot two schools share.',
   '- UFC, pick first: Adesanya ML / Adesanya by KO/TKO, by submission, by decision / Adesanya R2 / Adesanya/Kopylov o2.5 rounds / Adesanya/Kopylov goes the distance.',
@@ -5246,7 +5243,7 @@ function betName(b){ return b.legs.length > 1 ? b.legs.length + '-leg ' + (/sgp/
 function legShort(leg){
   if (isPlayerLeg(leg)){
     var nm = shortName(leg.player || '');
-    if (leg.type === 'td') return nm + (leg.min > 1 ? ' ' + leg.min + '+ TDs' : ' TD');
+    if (leg.type === 'td') return nm + ' TD';
     if (leg.type === 'ftd') return nm + ' 1st TD';
     var unit = String(leg.label || '').replace(/^.*?\b[ou]\d+(?:\.\d+)?\s*/i, '');
     return leg.side === 'over' ? nm + ' ' + (Math.floor(leg.line) + 1) + '+ ' + unit : nm + ' u' + leg.line + ' ' + unit;
@@ -5335,7 +5332,7 @@ function legView(leg, ls){
       v.pct = Math.round((tm === gw.home ? gw.wp : 1 - gw.wp) * 100);
     else v.pct = Math.max(4, Math.min(100, 50 + m * 6));
   } else if (leg.type === 'td' || leg.type === 'ftd'){
-    v.big = leg.min > 1 ? (ls.cur || 0) + '/' + leg.min + ' TD' : 'NO TD'; v.sub = bmTouches(leg); v.td = 1;
+    v.big = 'NO TD'; v.sub = bmTouches(leg); v.td = 1;
   }
   if (st === 'lost') v.big = '✗';
   return v;
@@ -8432,40 +8429,8 @@ function teamBeside(t, name){
 function parseLeg(p){
   if (UFC) return ufParseLeg(p);
   var t = ' ' + p.replace(/\s+/g, ' ').trim() + ' ';
-  /* "CAR 1Q -0.5", "BUF 1H ML", "KC/LAR 1st half o21.5": a quarter or half bet is
-     graded on the points in those quarters alone. Read the old way, the 1Q was
-     dropped and the bet was graded on the whole game. */
-  var per = null, pm = /\b(?:([1-4])\s*q|q\s*([1-4])|(1st|2nd|3rd|4th|first|second|third|fourth)\s*(?:quarter|qtr)|([12])\s*h|(1st|2nd|first|second)\s*half)\b/i.exec(t);
-  if (pm){
-    var ORD = {'1st':1, first:1, '2nd':2, second:2, '3rd':3, third:3, '4th':4, fourth:4};
-    var qn = pm[1] || pm[2] || ORD[(pm[3] || '').toLowerCase()];
-    var hn = pm[4] || ORD[(pm[5] || '').toLowerCase()];
-    per = qn ? {q:[+qn], tag:qn + 'Q'} : {q: +hn === 1 ? [1, 2] : [3, 4], tag:hn + 'H'};
-    t = t.replace(pm[0], ' ').replace(/\s+/g, ' ');
-  }
-  var leg = parseLegFull(t, per);
-  if (leg && per){
-    if (leg.type !== 'spread' && leg.type !== 'ml' && leg.type !== 'total') return null;   // a player's 1Q yards: not tracked
-    leg.per = per.q; leg.label = leg.label.replace(/^(\S+)/, '$1 ' + per.tag);
-  }
-  return leg;
-}
-function parseLegFull(t, per){
   var low = t.toLowerCase();
   var teams = teamsIn(t);
-
-  /* "B. Irving 2+ TDs", "Irving o1.5 TDs", "Irving 2+ touchdowns": more than one
-     touchdown. Passing TDs are a prop of their own, below. */
-  var mt = /(?:\b(\d+)\s*\+|\b(?:o|ov|over)\.?\s*(\d+)\.5)\s*(?:tds?|touchdowns?)\b/i.exec(t);
-  if (mt && !/pass(ing)?\s*(tds?|touchdowns?)/i.test(t)){
-    var need = mt[1] ? +mt[1] : +mt[2] + 1;
-    var twho = (t.slice(0, mt.index) + ' ' + t.slice(mt.index + mt[0].length)).replace(/\(.*?\)/g, ' ')
-      .replace(/\b(anytime|scorer|to score)\b/ig, ' ').replace(/[:,\-–—]/g, ' ').replace(/\s+/g, ' ').trim();
-    if (!twho || need < 1) return null;
-    var tleg = {type:'td', player:twho, team:teamBeside(t, twho), label: shortName(twho) + (need > 1 ? ' ' + need + '+ TDs' : ' anytime TD')};
-    if (need > 1) tleg.min = need;
-    return tleg;
-  }
 
   // first touchdown scorer of the game
   var FTD = /\b(first|1st)\s*(td|touchdown)(\s*scorer)?\b|\b(first|1st)\s*to\s*score(\s*a\s*(td|touchdown))?\b|\b(to\s*score|scores?)\s*(the\s*)?(first|1st)(\s*(td|touchdown))?\b/ig;
@@ -8882,7 +8847,7 @@ function legState(leg){
   /* An either-or touchdown bet: won as soon as one of them scores, lost only
      when every one of them has finished without one. */
   if (leg.type === 'td' && leg.alt && leg.alt.length){
-    var each = [leg.player].concat(leg.alt).map(function(n){ return legState({type:'td', player:n, team:leg.team, min:leg.min}); });
+    var each = [leg.player].concat(leg.alt).map(function(n){ return legState({type:'td', player:n, team:leg.team}); });
     var pick = function(st){ return each.filter(function(s){ return s.state === st; })[0]; };
     return pick('won') || pick('live') || pick('pending') || each[0];
   }
@@ -8903,8 +8868,8 @@ function legState(leg){
       // a returner's touchdown pays an anytime-TD bet the same as a catch does
       var tds = (r.rushingTouchdowns || 0) + (r.receivingTouchdowns || 0) +
                 (r.kickReturnTouchdowns || 0) + (r.puntReturnTouchdowns || 0);
-      if (tds >= (leg.min || 1)) return {state:'won', good:true, cur:tds, g:g};
-      return {state: done ? 'lost' : (g && g.state === 'in' ? 'live' : 'pending'), good:false, cur:tds, g:g};
+      if (tds >= 1) return {state:'won', good:true, cur:tds, g:g};
+      return {state: done ? 'lost' : (g && g.state === 'in' ? 'live' : 'pending'), good:false, cur:0, g:g};
     }
     var v = leg.stat === 'rushRecYards' ? (r.rushingYards || 0) + (r.receivingYards || 0) : (r[leg.stat] || 0);
     if (leg.side === 'over'){
@@ -8922,22 +8887,6 @@ function legState(leg){
   var mine = gm.home.abbr === leg.team || gm.home.abbr === ALIAS[leg.team] ? gm.home : gm.away;
   var them = mine === gm.home ? gm.away : gm.home;
   var st = gm.state === 'pre' ? 'pending' : (gm.state === 'post' ? 'final' : 'live');
-  /* A 1Q or 1H bet: only those quarters' points count, and it is settled the
-     moment play moves past them, not at the final whistle. */
-  if (leg.per && leg.per.length){
-    var last = leg.per[leg.per.length - 1];
-    if (st === 'live' && gm.period < leg.per[0]) st = 'pending';
-    else if (st === 'live' && gm.period > last) st = 'final';
-    if (st === 'pending') return {state:'pending', g:gm};
-    var inPer = function(s){ return leg.per.reduce(function(a, q){ return a + ((s.qs || [])[q - 1] || 0); }, 0); };
-    var pm2 = inPer(mine), pt2 = inPer(them), ps = pm2 + pt2, pmar;
-    if (leg.type === 'total'){
-      pmar = leg.side === 'over' ? ps - leg.line : leg.line - ps;
-      if (ps > leg.line) return {state: leg.side === 'over' ? 'won' : 'lost', good: leg.side === 'over', cur:ps, margin:pmar, g:gm};
-    } else pmar = pm2 - pt2 + (leg.type === 'ml' ? 0 : leg.line);
-    if (st === 'final') return {state: pmar > 0 ? 'won' : (pmar < 0 ? 'lost' : 'push'), good:pmar > 0, margin:pmar, g:gm};
-    return {state:st, good:pmar > 0, margin:pmar, g:gm, cur: leg.type === 'total' ? ps : null};
-  }
   var margin;
   if (leg.type === 'total'){
     var sum = gm.home.score + gm.away.score;
@@ -9509,7 +9458,6 @@ function dkLeg(sel, mk, teams, inParlay){
     if (num && +num[1] === 1) return {t: m[1].trim() + ' anytime TD'};
     return {bad: 'a 2+ touchdown bet, which the board does not track'};
   }
-  if ((m = /^(\d+)\s*\+\s*(tds?|touchdowns?)$/i.exec(mk)) && sel) return {t: sel + ' ' + m[1] + '+ TDs'};
   if (/\b(first|1st)\s*(td|touchdown)/i.test(mk)) return sel ? {t: sel + ' first TD'} : {bad: 'a touchdown bet whose player it could not read'};
   if (/any\s*time\s*(td|touchdown)|\b(td|touchdown)\s*scorer/i.test(mk)) return sel ? {t: sel + ' anytime TD'} : {bad: 'a touchdown bet whose player it could not read'};
   if (num || ou){
@@ -9531,12 +9479,9 @@ function dkLeg(sel, mk, teams, inParlay){
   }
   var tm = teamsIn(sel)[0];
   if (tm){
-    // "Spread 1st Quarter", "Moneyline 1st Half": the period goes with the bet
-    var pq = /\b(1st|2nd|3rd|4th)\s*quarter\b/i.exec(mk), ph = /\b(1st|2nd)\s*half\b/i.exec(mk);
-    var tag = pq ? ' ' + pq[1].charAt(0) + 'Q' : ph ? ' ' + ph[1].charAt(0) + 'H' : '';
     var sp = /([+\-]\s?\d+(?:\.\d+)?)\s*$/.exec(sel);
-    if (sp) return {t: tm + tag + ' ' + sp[1].replace(/\s/g, '')};
-    return {t: tm + tag + ' ML'};
+    if (sp) return {t: tm + ' ' + sp[1].replace(/\s/g, '')};
+    return {t: tm + ' ML'};
   }
   return {bad: 'a bet it could not read (“' + [sel, mk].filter(Boolean).join(' / ') + '”)'};
 }
