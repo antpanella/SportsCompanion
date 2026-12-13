@@ -1820,7 +1820,7 @@ body.ufc #bets{flex:none}
 
 /* Bump on every change. Shown on the start screen and in Settings so you can
    tell at a glance whether the browser is running the file you just uploaded. */
-var BUILD = 'build 2026-12-13c';
+var BUILD = 'build 2026-12-13d';
 
 /* One page, two leagues. ?league=cfb (college.html forwards there) makes this
    the Saturday Board: ESPN's college feed, its own settings, bets and
@@ -3553,7 +3553,7 @@ var SLIP_PROMPT = [
   'Turn the sportsbook bet slip in my screenshot (I\u2019m attaching it) into text for my sports board. Reply with ONLY the bet lines in one code block.',
   'Rules:',
   '- One bet per line. A parlay or SGP is one line with the legs joined by " + ", optional prefix "SGP (3 legs)". Odds and stake go at the end if shown: +475 $10',
-  '- Football: KC ML / LAR +3.5 / J. Downs 50+ rec yds / K. Walker under 70.5 rush yds / R. Rice anytime TD / R. Rice 2+ TDs / K. Walker first TD / LAR 1Q -0.5 / KC 1H ML. Team abbreviations, Washington is WSH.',
+  '- Football: KC ML / LAR +3.5 / J. Downs 50+ rec yds / K. Walker under 70.5 rush yds / R. Rice anytime TD / R. Rice 2+ TDs / M. Crosby o0.5 sacks / F. Warner 7+ tackles / K. Walker first TD / LAR 1Q -0.5 / KC 1H ML. Team abbreviations, Washington is WSH.',
   '- A game total MUST name both teams: KC/LAR o44.5 (a bare "Over 44.5" is rejected and breaks a parlay).',
   '- College: ESPN abbreviation or school name (Miami FL -3), never a mascot two schools share.',
   '- UFC, pick first: Adesanya ML / Adesanya by KO/TKO, by submission, by decision / Adesanya R2 / Adesanya/Kopylov o2.5 rounds / Adesanya/Kopylov goes the distance.',
@@ -5249,7 +5249,9 @@ function legShort(leg){
     if (leg.type === 'td') return nm + (leg.min > 1 ? ' ' + leg.min + '+ TDs' : ' TD');
     if (leg.type === 'ftd') return nm + ' 1st TD';
     var unit = String(leg.label || '').replace(/^.*?\b[ou]\d+(?:\.\d+)?\s*/i, '');
-    return leg.side === 'over' ? nm + ' ' + (Math.floor(leg.line) + 1) + '+ ' + unit : nm + ' u' + leg.line + ' ' + unit;
+    // "1+" only for a half-point line; DK's o0.25 sacks (a half sack cashes) keeps its own number
+    var half = Math.abs(leg.line % 1 - 0.5) < 1e-9;
+    return leg.side === 'over' ? nm + ' ' + (half ? (Math.floor(leg.line) + 1) + '+ ' : 'o' + leg.line + ' ') + unit : nm + ' u' + leg.line + ' ' + unit;
   }
   var pt = perTag(leg);
   if (leg.type === 'ml') return leg.team + pt + ' ML';
@@ -8346,8 +8348,15 @@ var STAT_WORDS = [
   [/receptions?|catches|\brec\b(?!\w)/i,      'receptions',         'rec'],
   [/interceptions?\s*thrown|\bints?\b/i,      'interceptions',      'INTs'],
   [/(longest|long)\s*(reception|rec)/i,       'longReception',      'long rec'],
-  [/(longest|long)\s*(rush|run)/i,            'longRushing',        'long rush']
+  [/(longest|long)\s*(rush|run)/i,            'longRushing',        'long rush'],
+  // defenders (Anthony, 13 Dec: "Maxx Crosby 1+ sacks"). ESPN's defensive box
+  // counts half sacks, so "o0.25 sacks" cashes on a shared sack.
+  [/(total\s*)?sacks?\b/i,                    'sacks',              'sacks'],
+  [/tackles?\s*(\+|&|and)\s*assists?|(total\s*)?tackles?\b/i, 'totalTackles', 'tackles']
 ];
+/* Stats a defender's line carries: the bet is on him even though he never
+   touches the ball, so the ball-carrier filters in findPlayer must not drop him. */
+var DEFSTAT = {sacks:1, totalTackles:1};
 
 function teamsIn(text){
   var out = [], n = ' ' + String(text || '').toLowerCase().replace(/[^a-z0-9@]+/g, ' ') + ' ';
@@ -8405,7 +8414,8 @@ function parseBet(line){
   if (m){ odds = parseInt(m[1].replace('−', '-'), 10); text = text.replace(m[1], ' '); }
 
   // "100+ Rushing + Receiving Yards" is one leg: its plus sign must not split the parlay
-  text = text.replace(/(rush(?:ing)?|rec(?:eiving)?)\s*\+\s*(rush|rec)/ig, '$1+$2');
+  text = text.replace(/(rush(?:ing)?|rec(?:eiving)?)\s*\+\s*(rush|rec)/ig, '$1+$2')
+             .replace(/(tackles?)\s*\+\s*(assists?)/ig, '$1+$2');
   var parts = [text], isParlay = false;
   if (/\bparlay\b|\bsgp\b|same.?game/i.test(text) || / \+ | \| |;/.test(text)){
     parts = text.replace(/\b(same.?game\s*)?parlay\b|\bsgp\b|\(\s*\d+\s*legs?\s*\)|\d+\s*legs?\s*:?/gi, ' ')
@@ -8812,7 +8822,7 @@ function soloTeam(key, list){
 }
 
 /* Find the player a bet names, in whichever game he is playing. */
-function findPlayer(name, teamHint){
+function findPlayer(name, teamHint, def){
   name = cleanPl(name);
   var want = norm(name), last = surnameOf(name);
   var hit = null, byLast = [];
@@ -8836,7 +8846,7 @@ function findPlayer(name, teamHint){
      already over, and the bet on Seattle's Emanuel Wilson was marked lost before
      his game began. Only a man who has touched the ball counts, and when the
      player index knows the team, only a man on that team. */
-  byLast = byLast.filter(function(o){ return carriesBall(o.rec); });
+  if (!def) byLast = byLast.filter(function(o){ return carriesBall(o.rec); });
   var known = byLast.length ? indexTeamFor(name) : '';
   if (known) byLast = byLast.filter(function(o){ return sameTeam(o.rec.team, known); });
   if (byLast.length === 1) return byLast[0];
@@ -8857,7 +8867,7 @@ function findPlayer(name, teamHint){
     /* Bets are on the men who throw, carry and catch. A defender of the same
        surname with a tackle to his name is not who "Washington" means, and
        before the tight end's first catch he was the only Washington there. */
-    only = only.filter(function(o){
+    if (!def) only = only.filter(function(o){
       var r = o.rec;
       return ['receptions', 'receivingYards', 'rushingAttempts', 'rushingYards', 'passingAttempts', 'passingYards', 'completions']
         .some(function(k){ return r[k] !== undefined; });
@@ -8869,7 +8879,7 @@ function findPlayer(name, teamHint){
 /* The game a player prop belongs to, with or without a box score yet. */
 function gameForLeg(leg){
   if (leg.team){ var gt = gameFor(leg.team); if (gt) return gt; }
-  var f = findPlayer(leg.player, leg.team);
+  var f = findPlayer(leg.player, leg.team, leg.type === 'prop' && DEFSTAT[leg.stat]);
   if (f) return gameById(f.gid);
   var t = playerTeam(leg.player);
   return t ? gameFor(t) : null;
@@ -8895,7 +8905,7 @@ function legState(leg){
   }
   if (leg.type === 'ftd') return firstTdState(leg);
   if (leg.type === 'prop' || leg.type === 'td'){
-    var f = findPlayer(leg.player, leg.team);
+    var f = findPlayer(leg.player, leg.team, leg.type === 'prop' && DEFSTAT[leg.stat]);
     if (!f){
       var g0 = gameForLeg(leg);
       // his game is on but the box has nothing for him yet: that is a live zero
@@ -9522,7 +9532,7 @@ function dkLeg(sel, mk, teams, inParlay){
   if (num || ou){
     var at = dkStatAt(mk);
     if (at > 0){
-      var who = mk.slice(0, at).trim(), stat = mk.slice(at).trim();
+      var who = mk.slice(0, at).replace(/^live\s+/i, '').trim(), stat = mk.slice(at).trim();   // "Live Maxx Crosby Total Sacks"
       return {t: who + ' ' + (num ? num[1] + '+' : ou[1].toLowerCase() + ' ' + ou[2]) + ' ' + stat};
     }
     if (ou && (!mk || /total|points/i.test(mk)) && teams.length && teams.length <= 2){
