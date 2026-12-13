@@ -666,8 +666,6 @@ body.tint .fantasy .fp b{text-shadow:0 1px 3px rgba(0,0,0,.6)}
 #bets .brow{overflow:hidden;white-space:nowrap;min-height:calc(1.35 * var(--su));
   display:flex;align-items:center}
 #bets .btrack{display:flex;align-items:center;column-gap:1.2rem;width:max-content;will-change:transform}
-/* the bets rows slide on the compositor, so a busy page (the Fire TV mid-game) can't stall them */
-@keyframes broll{from{transform:translateX(0)}to{transform:translateX(calc(-1 * var(--half)))}}
 #bets .bunit{display:flex;align-items:center;column-gap:1.2rem;padding-right:1.2rem;flex:none}
 #bets .btrack>*,#bets .bunit>*{flex:none}
 #bets .pbox{flex-wrap:nowrap}
@@ -1822,7 +1820,7 @@ body.ufc #bets{flex:none}
 
 /* Bump on every change. Shown on the start screen and in Settings so you can
    tell at a glance whether the browser is running the file you just uploaded. */
-var BUILD = 'build 2026-12-13f';
+var BUILD = 'build 2026-12-13g';
 
 /* One page, two leagues. ?league=cfb (college.html forwards there) makes this
    the Saturday Board: ESPN's college feed, its own settings, bets and
@@ -9358,7 +9356,7 @@ function layBets(box, chips){
      transform animation going whatever the page is doing. The row's place is
      kept as the time it last stood at zero, so a rebuild carries on from where
      it was instead of jumping back to the start. */
-  var tracks = box.querySelectorAll('.btrack'), now = Date.now();
+  var tracks = box.querySelectorAll('.btrack'), now = Date.now(), kf = '';
   for (var k = 0; k < 2; k++){
     var t = tracks[k], rolling = t && t.parentNode.classList.contains('rolling');
     BROW.els[k] = rolling ? t : null;
@@ -9366,9 +9364,14 @@ function layBets(box, chips){
     var half = t.firstChild.offsetWidth, sp = k ? 36 : 42;   // px per second, a touch apart
     var x = BROW.t0[k] ? ((now - BROW.t0[k]) / 1000 * sp) % half : 0;
     BROW.half[k] = half; BROW.t0[k] = now - x / sp * 1000;
-    t.style.setProperty('--half', half + 'px');
-    t.style.animation = 'broll ' + (half / sp).toFixed(2) + 's linear ' + (-x / sp).toFixed(2) + 's infinite';
+    /* Plain pixel keyframes: a var() inside them kept the animation off the
+       compositor, restyling the page every frame, and the remote lagged (13 Dec). */
+    kf += '@keyframes broll' + k + '{from{transform:translate3d(0,0,0)}to{transform:translate3d(-' + half + 'px,0,0)}}';
+    t.style.animation = 'broll' + k + ' ' + (half / sp).toFixed(2) + 's linear ' + (-x / sp).toFixed(2) + 's infinite';
   }
+  var css = document.getElementById('brollCss');
+  if (!css){ css = document.createElement('style'); css.id = 'brollCss'; document.head.appendChild(css); }
+  if (css.textContent !== kf) css.textContent = kf;
   BROW.page = full;
 }
 function betStart(){}      // kept for callers; the rows move by CSS now
