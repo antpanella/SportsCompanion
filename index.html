@@ -666,6 +666,8 @@ body.tint .fantasy .fp b{text-shadow:0 1px 3px rgba(0,0,0,.6)}
 #bets .brow{overflow:hidden;white-space:nowrap;min-height:calc(1.35 * var(--su));
   display:flex;align-items:center}
 #bets .btrack{display:flex;align-items:center;column-gap:1.2rem;width:max-content;will-change:transform}
+/* the bets rows slide on the compositor, so a busy page (the Fire TV mid-game) can't stall them */
+@keyframes broll{from{transform:translateX(0)}to{transform:translateX(calc(-1 * var(--half)))}}
 #bets .bunit{display:flex;align-items:center;column-gap:1.2rem;padding-right:1.2rem;flex:none}
 #bets .btrack>*,#bets .bunit>*{flex:none}
 #bets .pbox{flex-wrap:nowrap}
@@ -1820,7 +1822,7 @@ body.ufc #bets{flex:none}
 
 /* Bump on every change. Shown on the start screen and in Settings so you can
    tell at a glance whether the browser is running the file you just uploaded. */
-var BUILD = 'build 2026-12-13e';
+var BUILD = 'build 2026-12-13f';
 
 /* One page, two leagues. ?league=cfb (college.html forwards there) makes this
    the Saturday Board: ESPN's college feed, its own settings, bets and
@@ -9333,7 +9335,7 @@ function paintBets(){
    down twice and the row slides by exactly one copy, so the wrap is invisible.
    The board repaints this on every poll; each row's scroll position is kept by
    index so a repaint doesn't send it back to the start. */
-var BROW = {x:[0, 0], half:[0, 0], els:[null, null], run:false, last:0};
+var BROW = {x:[0, 0], t0:[0, 0], half:[0, 0], els:[null, null], run:false, last:0};
 function layBets(box, chips){
   box.innerHTML = '<div class="brow"><div class="btrack">' + chips.join('') + '</div></div>';
   var kids = box.querySelector('.btrack').children, gap = parseFloat(getComputedStyle(box.querySelector('.btrack')).columnGap) || 16;
@@ -9351,56 +9353,25 @@ function layBets(box, chips){
     var rolls = len[r] > full;
     return '<div class="brow' + (rolls ? ' rolling' : '') + '"><div class="btrack">' + unit + (rolls ? unit : '') + '</div></div>';
   }).join('');
-  var tracks = box.querySelectorAll('.btrack');
+  /* Each rolling row is a CSS animation, not a frame loop: on the Fire TV a
+     script loop stood still mid-game (13 Dec) while the compositor keeps a
+     transform animation going whatever the page is doing. The row's place is
+     kept as the time it last stood at zero, so a rebuild carries on from where
+     it was instead of jumping back to the start. */
+  var tracks = box.querySelectorAll('.btrack'), now = Date.now();
   for (var k = 0; k < 2; k++){
     var t = tracks[k], rolling = t && t.parentNode.classList.contains('rolling');
     BROW.els[k] = rolling ? t : null;
-    BROW.half[k] = rolling ? t.firstChild.offsetWidth : 0;
-    if (!rolling){ BROW.x[k] = 0; if (t) t.style.transform = ''; continue; }
-    if (BROW.x[k] >= BROW.half[k]) BROW.x[k] = BROW.x[k] % BROW.half[k];
-    t.style.transform = 'translateX(' + (-BROW.x[k]).toFixed(1) + 'px)';
+    if (!rolling){ BROW.t0[k] = 0; BROW.half[k] = 0; if (t){ t.style.animation = ''; t.style.transform = ''; } continue; }
+    var half = t.firstChild.offsetWidth, sp = k ? 36 : 42;   // px per second, a touch apart
+    var x = BROW.t0[k] ? ((now - BROW.t0[k]) / 1000 * sp) % half : 0;
+    BROW.half[k] = half; BROW.t0[k] = now - x / sp * 1000;
+    t.style.setProperty('--half', half + 'px');
+    t.style.animation = 'broll ' + (half / sp).toFixed(2) + 's linear ' + (-x / sp).toFixed(2) + 's infinite';
   }
   BROW.page = full;
-  /* A loop that died (a timer the browser dropped, a frame callback that never
-     came back) left BROW.run set, so nothing ever started it again and the row
-     sat still for good. A loop that hasn't moved in eight seconds is restarted. */
-  betStart();
 }
-/* The bets row now moves exactly the way the fantasy bar does, a smooth frame
-   loop, Reduce Motion or not: on a friend's iPad the bar never stalled while
-   this row (stepping on a five-second timer under Reduce Motion) kept stopping.
-   A loop that hasn't moved for four seconds is restarted, from here on every
-   repaint and from its own two-second check, which doesn't wait for a repaint. */
-function betStart(){
-  if (BROW.run && BROW.tickAt && Date.now() - BROW.tickAt > 4000){ clearInterval(BROW.timer); BROW.run = false; }
-  if ((BROW.els[0] || BROW.els[1]) && !BROW.run){
-    BROW.tickAt = Date.now();
-    BROW.run = true; BROW.last = 0;
-    BROW.gen = (BROW.gen || 0) + 1;
-    var gen = BROW.gen; requestAnimationFrame(function(ts){ betRoll(ts, gen); });
-  }
-}
-setInterval(function(){
-  if (document.visibilityState !== 'visible') return;
-  var live = (BROW.els[0] && BROW.els[0].isConnected) || (BROW.els[1] && BROW.els[1].isConnected);
-  if (live) betStart();
-}, 2000);
-function betRoll(ts, gen){
-  if (gen !== BROW.gen) return;                 // a restarted loop replaced this one
-  if (!BROW.els[0] && !BROW.els[1]){ BROW.run = false; return; }
-  // capped at half a second, not a twentieth: on a busy Fire TV frames come a few
-  // a second, and the old cap made the row crawl at a tenth of its speed
-  var dt = BROW.last ? Math.min(0.5, (ts - BROW.last) / 1000) : 0;
-  BROW.last = ts; BROW.tickAt = Date.now();
-  for (var k = 0; k < 2; k++){
-    var t = BROW.els[k];
-    if (!t || !t.isConnected || !BROW.half[k]) continue;
-    BROW.x[k] += (k ? 36 : 42) * dt;          // a touch apart, so the rows don't move as one block
-    if (BROW.x[k] >= BROW.half[k]) BROW.x[k] -= BROW.half[k];
-    t.style.transform = 'translateX(' + (-BROW.x[k]).toFixed(1) + 'px)';
-  }
-  requestAnimationFrame(function(t2){ betRoll(t2, gen); });
-}
+function betStart(){}      // kept for callers; the rows move by CSS now
 /* The strip is repainted between board renders, when a box score lands. If
    that changes its height the cards were sized against the wrong space, so
    size them again — once, never from inside a render. */
