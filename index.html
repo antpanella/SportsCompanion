@@ -1820,7 +1820,7 @@ body.ufc #bets{flex:none}
 
 /* Bump on every change. Shown on the start screen and in Settings so you can
    tell at a glance whether the browser is running the file you just uploaded. */
-var BUILD = 'build 2026-12-13a';
+var BUILD = 'build 2026-12-13c';
 
 /* One page, two leagues. ?league=cfb (college.html forwards there) makes this
    the Saturday Board: ESPN's college feed, its own settings, bets and
@@ -5251,10 +5251,17 @@ function legShort(leg){
     var unit = String(leg.label || '').replace(/^.*?\b[ou]\d+(?:\.\d+)?\s*/i, '');
     return leg.side === 'over' ? nm + ' ' + (Math.floor(leg.line) + 1) + '+ ' + unit : nm + ' u' + leg.line + ' ' + unit;
   }
-  if (leg.type === 'ml') return leg.team + ' ML';
-  if (leg.type === 'spread') return leg.team + ' ' + (leg.line > 0 ? '+' : '') + leg.line;
-  if (leg.type === 'total') return (leg.side === 'over' ? 'Over ' : 'Under ') + leg.line;
+  var pt = perTag(leg);
+  if (leg.type === 'ml') return leg.team + pt + ' ML';
+  if (leg.type === 'spread') return leg.team + pt + ' ' + (leg.line > 0 ? '+' : '') + leg.line;
+  if (leg.type === 'total') return (pt ? pt.trim() + ' ' : '') + (leg.side === 'over' ? 'Over ' : 'Under ') + leg.line;
   return leg.label || '';
+}
+// " 1Q" / " 1H" for a quarter or half bet, so it never reads as a full-game bet
+function perTag(leg){
+  var q = leg && leg.per;
+  if (!q || !q.length) return '';
+  return ' ' + (q.length === 1 ? q[0] + 'Q' : (q[0] === 1 ? '1H' : '2H'));
 }
 /* How one leg reads in a window or a row: a big value, how full its bar is,
    and which of hit / live / dead / waiting it is. */
@@ -5359,7 +5366,7 @@ function bmDial(b, leg, ls, g){
   else if (lost){ note = 'Busted'; tone = 'bad'; }
   else if (over) note = (tgt - cur) + ' to go' + (pace !== null ? ' · on pace ' + pace : '');
   else { note = r(leg.line - cur) + ' of room' + (pace !== null ? ' · on pace ' + pace : ''); tone = 'good'; }
-  var name = leg.type === 'total' ? (over ? 'Over ' : 'Under ') + leg.line + ' points' : legShort(leg);
+  var name = leg.type === 'total' ? (perTag(leg) ? perTag(leg).trim() + ' ' : '') + (over ? 'Over ' : 'Under ') + leg.line + ' points' : legShort(leg);
   var pays = betPays(b);
   return {w:1, cls:(won ? 'won' : lost ? 'lost' : (ls.state === 'live' && sweating(leg, ls) ? 'near' : '')),
     html:'<div class="hd"><b>' + bmTm(leg) + esc(name) + '</b><span>' + esc(oddsTxt(b.odds) + (pays ? ' · ' + money(pays) : '')) + '</span></div>' +
