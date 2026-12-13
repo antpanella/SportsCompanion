@@ -1820,7 +1820,7 @@ body.ufc #bets{flex:none}
 
 /* Bump on every change. Shown on the start screen and in Settings so you can
    tell at a glance whether the browser is running the file you just uploaded. */
-var BUILD = 'build 2026-12-13d';
+var BUILD = 'build 2026-12-13e';
 
 /* One page, two leagues. ?league=cfb (college.html forwards there) makes this
    the Saturday Board: ESPN's college feed, its own settings, bets and
@@ -9314,9 +9314,17 @@ function paintBets(){
   var show = rows.filter(function(r){ return !settledGone(r); });
   var items = el.querySelector('.items');
   items.hidden = !show.length;
-  if (show.length) layBets(items, show.map(function(r){ return betChip(r.b); }));
-  else { BROW.els = [null, null]; items.innerHTML = ''; }
-  skinChips(el);
+  /* Rebuilt only when a chip or the width changed. Every poll and box score
+     repainted it, two layouts plus an SVG skin per chip each time, and on the
+     Fire TV that starved the frame loop until the row barely crept (13 Dec). */
+  var chips = show.length ? show.map(function(r){ return betChip(r.b); }) : [];
+  var key = chips.join('') + '|' + items.clientWidth;
+  if (key !== BROW.key || !items.firstChild === !!chips.length){
+    BROW.key = key;
+    if (chips.length) layBets(items, chips);
+    else { BROW.els = [null, null]; items.innerHTML = ''; }
+    skinChips(el);
+  } else betStart();
   refitIfMoved(el);
 }
 /* Two rows, however many bets. Chips are dealt out in priority order (live and
@@ -9380,7 +9388,9 @@ setInterval(function(){
 function betRoll(ts, gen){
   if (gen !== BROW.gen) return;                 // a restarted loop replaced this one
   if (!BROW.els[0] && !BROW.els[1]){ BROW.run = false; return; }
-  var dt = BROW.last ? Math.min(0.05, (ts - BROW.last) / 1000) : 0;
+  // capped at half a second, not a twentieth: on a busy Fire TV frames come a few
+  // a second, and the old cap made the row crawl at a tenth of its speed
+  var dt = BROW.last ? Math.min(0.5, (ts - BROW.last) / 1000) : 0;
   BROW.last = ts; BROW.tickAt = Date.now();
   for (var k = 0; k < 2; k++){
     var t = BROW.els[k];
