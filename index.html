@@ -1820,7 +1820,7 @@ body.ufc #bets{flex:none}
 
 /* Bump on every change. Shown on the start screen and in Settings so you can
    tell at a glance whether the browser is running the file you just uploaded. */
-var BUILD = 'build 2026-12-14a';
+var BUILD = 'build 2026-12-14b';
 
 /* One page, two leagues. ?league=cfb (college.html forwards there) makes this
    the Saturday Board: ESPN's college feed, its own settings, bets and
@@ -5383,12 +5383,21 @@ function bmDial(b, leg, ls, g){
         '<div class="dbar"><i style="width:' + Math.min(100, Math.round(cur / Math.max(1, over ? tgt : leg.line) * 100)) + '%;background:' + col + '"></i></div></div>' +
       '<div class="bm-tag ' + tone + '">' + esc(note) + '</div>'};
 }
+/* What kind of touchdown bet a row is. Two bets on one player read "J. Allen"
+   twice and couldn't be told apart (Anthony, 13 Dec): a 2+ TD bet always says
+   so with its count, and a plain one says "anytime" when he has another. */
+function tdKind(x, list){
+  if (x.leg.type === 'ftd') return ' (first TD)';
+  if (x.leg.min > 1) return ' ' + x.leg.min + '+ TDs \u00b7 ' + Math.min(x.ls.cur || 0, x.leg.min) + '/' + x.leg.min;
+  var twin = list.some(function(y){ return y !== x && y.leg.player === x.leg.player; });
+  return twin ? ' anytime TD' : '';
+}
 function bmTdCard(list){
   var rows = list.map(function(x){
     var st = x.ls.state, pays = betPays(x.b);
     var on = st === 'won', dead = st === 'lost';
     return '<div class="bm-li big' + (on ? ' hit' : dead ? ' dead' : '') + '"><span class="bulb' + (on ? ' on' : dead ? ' dead' : (st === 'live' ? ' live' : '')) + '"></span>' +
-      '<span class="t">' + bmTm(x.leg) + esc(shortName(x.leg.player || '') + (x.leg.type === 'ftd' ? ' (first TD)' : '')) +
+      '<span class="t">' + bmTm(x.leg) + esc(shortName(x.leg.player || '') + tdKind(x, list)) +
       (on ? ' <span class="ledg" style="color:#3FC07A;font-size:.85em">CASHED</span>' : '') +
       '<small>' + esc([oddsTxt(x.b.odds), pays ? money(pays) : '', x.b.by || '',
         on ? 'scored' : dead ? (x.leg.type === 'ftd' && x.ls.first ? 'first TD: ' + x.ls.first.name : 'no touchdown') : bmTouches(x.leg)].filter(Boolean).join(' · ')) + '</small></span></div>';
