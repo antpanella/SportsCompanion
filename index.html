@@ -1820,7 +1820,7 @@ body.ufc #bets{flex:none}
 
 /* Bump on every change. Shown on the start screen and in Settings so you can
    tell at a glance whether the browser is running the file you just uploaded. */
-var BUILD = 'build 2026-12-13g';
+var BUILD = 'build 2026-12-14a';
 
 /* One page, two leagues. ?league=cfb (college.html forwards there) makes this
    the Saturday Board: ESPN's college feed, its own settings, bets and
@@ -5245,7 +5245,7 @@ function betPays(b){ return b.stake && b.odds ? b.stake * decimalOdds(b.odds) : 
 function betName(b){ return b.legs.length > 1 ? b.legs.length + '-leg ' + (/sgp/i.test(b.src || '') ? 'SGP' : 'parlay') : legShort(b.legs[0]); }
 function legShort(leg){
   if (isPlayerLeg(leg)){
-    var nm = shortName(leg.player || '');
+    var nm = leg.stack ? leg.stack.map(function(x){ return String(x).replace(/\s+(jr|sr|ii|iii|iv|v)\.?$/i, '').trim().split(/\s+/).pop(); }).join('/') : shortName(leg.player || '');
     if (leg.type === 'td') return nm + (leg.min > 1 ? ' ' + leg.min + '+ TDs' : ' TD');
     if (leg.type === 'ftd') return nm + ' 1st TD';
     var unit = String(leg.label || '').replace(/^.*?\b[ou]\d+(?:\.\d+)?\s*/i, '');
@@ -8417,6 +8417,15 @@ function parseBet(line){
   text = text.replace(/(rush(?:ing)?|rec(?:eiving)?)\s*\+\s*(rush|rec)/ig, '$1+$2')
              .replace(/(tackles?)\s*\+\s*(assists?)/ig, '$1+$2');
   var parts = [text], isParlay = false;
+  /* DraftKings "Player Stack": one bet on several players' combined total
+     ("Player Stack: James Cook + Christian Watson + Josh Allen 4+ TDs"). Its
+     plus signs join players, not parlay legs. */
+  if (/\bplayer\s*stack\b|\bstack\b\s*:|\bcombined\b/i.test(text)){
+    var sl = parseStack(text);
+    if (!sl) return {error: 'could not read the player stack in ' + src};
+    return {id: 'b' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+            src: src, stake: stake, odds: odds, legs: [sl], parlay: false, added: Date.now()};
+  }
   if (/\bparlay\b|\bsgp\b|same.?game/i.test(text) || / \+ | \| |;/.test(text)){
     parts = text.replace(/\b(same.?game\s*)?parlay\b|\bsgp\b|\(\s*\d+\s*legs?\s*\)|\d+\s*legs?\s*:?/gi, ' ')
                 .split(/ \+ | \| |;/);
@@ -8446,6 +8455,36 @@ function teamBeside(t, name){
   return teamsIn(t).filter(function(x){ return own.indexOf(x) < 0; })[0] || '';
 }
 
+/* A player stack: the named players' stat added together must reach N or more.
+   DraftKings settles it as won the moment the combined total gets there; it is
+   void only if the total falls short and one of them never got in the game.
+   "Touchdowns" are scored ones (rush, catch, return), not touchdown passes. */
+function parseStack(text){
+  var t = ' ' + String(text).replace(/\bplayer\s*stack\b|\bstack\b\s*:?|\bcombined\b|\btotal\b/ig, ' ').replace(/\s+/g, ' ').trim() + ' ';
+  var stat, statLabel, need = null, m, at = -1, len = 0;
+  if ((m = /(?:\b(\d+)\s*\+|\b(?:o|ov|over)\.?\s*(\d+(?:\.\d+)?))\s*(?:tds?|touchdowns?)\b/i.exec(t)) && !/pass(ing)?\s*(tds?|touchdowns?)/i.test(t)){
+    stat = 'tdsScored'; statLabel = 'TDs';
+    need = m[1] ? +m[1] - 0.5 : +m[2]; at = m.index; len = m[0].length;
+  } else {
+    for (var i = 0; i < STAT_WORDS.length && at < 0; i++){
+      var w = STAT_WORDS[i][0].exec(t);
+      if (!w) continue;
+      stat = STAT_WORDS[i][1]; statLabel = STAT_WORDS[i][2];
+      var n = /(\d+(?:\.\d+)?)\s*\+/.exec(t) || /\b(?:o|ov|over)\.?\s*(\d+(?:\.\d+)?)/i.exec(t);
+      if (!n) return null;
+      need = /\+/.test(n[0]) ? +n[1] - 0.5 : +n[1];
+      var lo = Math.min(n.index, w.index), hi = Math.max(n.index + n[0].length, w.index + w[0].length);
+      at = lo; len = hi - lo;
+    }
+  }
+  if (at < 0 || need === null) return null;
+  var who = (t.slice(0, at) + ' ' + t.slice(at + len)).replace(/\(.*?\)/g, ' ').replace(/[:\-\u2013\u2014]/g, ' ');
+  var names = who.split(/\s\+\s|\s*[\/,&|;]\s*|\s+and\s+/i).map(function(x){ return x.replace(/\s+/g, ' ').trim(); })
+    .filter(function(x){ return x && /[a-z]{2}/i.test(x); });
+  if (names.length < 2) return null;
+  return {type:'prop', stack:names, player:names[0], team:'', stat:stat, side:'over', line:need,
+          label: names.map(shortName).join('/') + ' o' + need + ' ' + statLabel};
+}
 function parseLeg(p){
   if (UFC) return ufParseLeg(p);
   var t = ' ' + p.replace(/\s+/g, ' ').trim() + ' ';
@@ -8891,6 +8930,23 @@ function gameById(id){
   return null;
 }
 
+function stackState(leg){
+  var sum = 0, g = null, any = false, done = true, live = false;
+  leg.stack.forEach(function(nm){
+    var f = findPlayer(nm, '', DEFSTAT[leg.stat]);
+    var gm = f ? gameById(f.gid) : gameForLeg({type:'prop', player:nm, team:''});
+    if (gm){ g = g || gm; if (gm.state !== 'post') done = false; if (gm.state === 'in') live = true; }
+    else done = false;
+    if (!f) return;
+    any = true;
+    var r = f.rec;
+    sum += leg.stat === 'tdsScored' ? (r.rushingTouchdowns || 0) + (r.receivingTouchdowns || 0) + (r.kickReturnTouchdowns || 0) + (r.puntReturnTouchdowns || 0)
+         : leg.stat === 'rushRecYards' ? (r.rushingYards || 0) + (r.receivingYards || 0) : (r[leg.stat] || 0);
+  });
+  if (sum > leg.line) return {state:'won', good:true, cur:sum, g:g};
+  if (done && g) return {state:'lost', good:false, cur:sum, g:g};
+  return {state: live || (g && g.state === 'in') ? 'live' : 'pending', good:false, cur:sum, g:g};
+}
 /* ---- where each leg stands ----
    state: pending | live | won | lost | push; good: winning right now;
    cur/line for the progress bar on props. */
@@ -8904,6 +8960,7 @@ function legState(leg){
     return pick('won') || pick('live') || pick('pending') || each[0];
   }
   if (leg.type === 'ftd') return firstTdState(leg);
+  if (leg.type === 'prop' && leg.stack) return stackState(leg);
   if (leg.type === 'prop' || leg.type === 'td'){
     var f = findPlayer(leg.player, leg.team, leg.type === 'prop' && DEFSTAT[leg.stat]);
     if (!f){
