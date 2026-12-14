@@ -1,42 +1,6 @@
 {
- "updated": "2026-12-13T23:03:29Z",
+ "updated": "2026-12-14T10:47:36Z",
  "events": [
-  {
-   "id": "484c491dc1dee090d740ba077b7d9709",
-   "commence": "2026-12-13T21:05:44Z",
-   "et_date": "2026-12-13",
-   "kickoff_et": "Sun 4:05 PM ET",
-   "home": "Las Vegas Raiders",
-   "away": "Los Angeles Chargers",
-   "game": "LAC @ LV"
-  },
-  {
-   "id": "6174916c7e2df8d1b80a88cfbd259d44",
-   "commence": "2026-12-13T21:26:19Z",
-   "et_date": "2026-12-13",
-   "kickoff_et": "Sun 4:26 PM ET",
-   "home": "San Francisco 49ers",
-   "away": "Los Angeles Rams",
-   "game": "LAR @ SF"
-  },
-  {
-   "id": "f5ab9d8455daf9e2a6c4c443fe0cd19f",
-   "commence": "2026-12-13T21:26:19Z",
-   "et_date": "2026-12-13",
-   "kickoff_et": "Sun 4:26 PM ET",
-   "home": "Seattle Seahawks",
-   "away": "New York Giants",
-   "game": "NYG @ SEA"
-  },
-  {
-   "id": "c4877c048defcb80e0ab37c0688f37f6",
-   "commence": "2026-12-14T01:20:00Z",
-   "et_date": "2026-12-13",
-   "kickoff_et": "Sun 8:20 PM ET",
-   "home": "Green Bay Packers",
-   "away": "Buffalo Bills",
-   "game": "BUF @ GB"
-  },
   {
    "id": "690e2ee2ed5f0875f7cbaecdc51373f5",
    "commence": "2026-12-15T01:15:00Z",
