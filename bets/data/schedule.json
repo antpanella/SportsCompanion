@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T04:53:11Z",
+ "updated": "2026-12-18T21:00:15Z",
  "events": [
   {
    "id": "171aba127aaad3dcbe32a02fc194eb32",
@@ -252,6 +252,15 @@
    "home": "New York Jets",
    "away": "New England Patriots",
    "game": "NE @ NYJ"
+  },
+  {
+   "id": "fc7cce3ae7c73cc7151357829e11b6d5",
+   "commence": "2026-12-27T21:25:00Z",
+   "et_date": "2026-12-27",
+   "kickoff_et": "Sun 4:25 PM ET",
+   "home": "Kansas City Chiefs",
+   "away": "San Francisco 49ers",
+   "game": "SF @ KC"
   },
   {
    "id": "b1c4ec04c3398a9efa25492000858384",
