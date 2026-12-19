@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-18T21:00:15Z",
+ "updated": "2026-12-19T23:05:21Z",
  "events": [
   {
    "id": "171aba127aaad3dcbe32a02fc194eb32",
-   "commence": "2026-12-19T22:00:00Z",
+   "commence": "2026-12-19T22:02:41Z",
    "et_date": "2026-12-19",
-   "kickoff_et": "Sat 5:00 PM ET",
+   "kickoff_et": "Sat 5:02 PM ET",
    "home": "Philadelphia Eagles",
    "away": "Seattle Seahawks",
    "game": "SEA @ PHI"
@@ -137,15 +137,6 @@
    "game": "NE @ KC"
   },
   {
-   "id": "3f226ec5402c6ec4d84a59be80c2fa67",
-   "commence": "2026-12-25T01:15:00Z",
-   "et_date": "2026-12-24",
-   "kickoff_et": "Thu 8:15 PM ET",
-   "home": "Philadelphia Eagles",
-   "away": "Houston Texans",
-   "game": "HOU @ PHI"
-  },
-  {
    "id": "2828c07018dfafbe96aba205809cc7ac",
    "commence": "2026-12-25T18:00:00Z",
    "et_date": "2026-12-25",
@@ -162,15 +153,6 @@
    "home": "Denver Broncos",
    "away": "Buffalo Bills",
    "game": "BUF @ DEN"
-  },
-  {
-   "id": "f1af9705dbd2bbe4f1555f080ad06ba2",
-   "commence": "2026-12-26T01:15:00Z",
-   "et_date": "2026-12-25",
-   "kickoff_et": "Fri 8:15 PM ET",
-   "home": "Seattle Seahawks",
-   "away": "Los Angeles Rams",
-   "game": "LAR @ SEA"
   },
   {
    "id": "ca8982dccb6c3ae01525800317287f02",
