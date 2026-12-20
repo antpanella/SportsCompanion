@@ -1,77 +1,77 @@
 {
- "updated": "2026-12-20T07:54:21Z",
+ "updated": "2026-12-20T18:36:57Z",
  "events": [
   {
-   "id": "5931eee49f5f2656a5344e1388a68816",
-   "commence": "2026-12-20T18:00:00Z",
-   "et_date": "2026-12-20",
-   "kickoff_et": "Sun 1:00 PM ET",
-   "home": "Washington Commanders",
-   "away": "Atlanta Falcons",
-   "game": "ATL @ WSH"
-  },
-  {
-   "id": "2f4b1899c1c278947920e0254b682d90",
-   "commence": "2026-12-20T18:00:00Z",
-   "et_date": "2026-12-20",
-   "kickoff_et": "Sun 1:00 PM ET",
-   "home": "Pittsburgh Steelers",
-   "away": "Baltimore Ravens",
-   "game": "BAL @ PIT"
-  },
-  {
-   "id": "000fc688beb4fc004ecdad115d9adb1c",
-   "commence": "2026-12-20T18:00:00Z",
-   "et_date": "2026-12-20",
-   "kickoff_et": "Sun 1:00 PM ET",
-   "home": "Carolina Panthers",
-   "away": "Cincinnati Bengals",
-   "game": "CIN @ CAR"
-  },
-  {
-   "id": "1cb23c83ae4af84cffcdae6b31d06e83",
-   "commence": "2026-12-20T18:00:00Z",
-   "et_date": "2026-12-20",
-   "kickoff_et": "Sun 1:00 PM ET",
-   "home": "New York Giants",
-   "away": "Cleveland Browns",
-   "game": "CLE @ NYG"
-  },
-  {
-   "id": "99719df35bc2efdcc72096f865ed8841",
-   "commence": "2026-12-20T18:00:00Z",
-   "et_date": "2026-12-20",
-   "kickoff_et": "Sun 1:00 PM ET",
-   "home": "Green Bay Packers",
-   "away": "Miami Dolphins",
-   "game": "MIA @ GB"
-  },
-  {
    "id": "29211b6e78461220a2833184233f70e5",
-   "commence": "2026-12-20T18:00:00Z",
+   "commence": "2026-12-20T18:02:21Z",
    "et_date": "2026-12-20",
-   "kickoff_et": "Sun 1:00 PM ET",
+   "kickoff_et": "Sun 1:02 PM ET",
    "home": "Houston Texans",
    "away": "Jacksonville Jaguars",
    "game": "JAX @ HOU"
   },
   {
    "id": "3b696c07ff6a1ef461d023a73db17584",
-   "commence": "2026-12-20T18:00:00Z",
+   "commence": "2026-12-20T18:02:35Z",
    "et_date": "2026-12-20",
-   "kickoff_et": "Sun 1:00 PM ET",
+   "kickoff_et": "Sun 1:02 PM ET",
    "home": "Tennessee Titans",
    "away": "Indianapolis Colts",
    "game": "IND @ TEN"
   },
   {
-   "id": "e15a91cebf3480ff0b93b4fbacb09797",
-   "commence": "2026-12-20T18:00:00Z",
+   "id": "1cb23c83ae4af84cffcdae6b31d06e83",
+   "commence": "2026-12-20T18:02:43Z",
    "et_date": "2026-12-20",
-   "kickoff_et": "Sun 1:00 PM ET",
+   "kickoff_et": "Sun 1:02 PM ET",
+   "home": "New York Giants",
+   "away": "Cleveland Browns",
+   "game": "CLE @ NYG"
+  },
+  {
+   "id": "e15a91cebf3480ff0b93b4fbacb09797",
+   "commence": "2026-12-20T18:02:56Z",
+   "et_date": "2026-12-20",
+   "kickoff_et": "Sun 1:02 PM ET",
    "home": "Tampa Bay Buccaneers",
    "away": "New Orleans Saints",
    "game": "NO @ TB"
+  },
+  {
+   "id": "000fc688beb4fc004ecdad115d9adb1c",
+   "commence": "2026-12-20T18:02:58Z",
+   "et_date": "2026-12-20",
+   "kickoff_et": "Sun 1:02 PM ET",
+   "home": "Carolina Panthers",
+   "away": "Cincinnati Bengals",
+   "game": "CIN @ CAR"
+  },
+  {
+   "id": "2f4b1899c1c278947920e0254b682d90",
+   "commence": "2026-12-20T18:02:59Z",
+   "et_date": "2026-12-20",
+   "kickoff_et": "Sun 1:02 PM ET",
+   "home": "Pittsburgh Steelers",
+   "away": "Baltimore Ravens",
+   "game": "BAL @ PIT"
+  },
+  {
+   "id": "99719df35bc2efdcc72096f865ed8841",
+   "commence": "2026-12-20T18:03:21Z",
+   "et_date": "2026-12-20",
+   "kickoff_et": "Sun 1:03 PM ET",
+   "home": "Green Bay Packers",
+   "away": "Miami Dolphins",
+   "game": "MIA @ GB"
+  },
+  {
+   "id": "5931eee49f5f2656a5344e1388a68816",
+   "commence": "2026-12-20T18:03:38Z",
+   "et_date": "2026-12-20",
+   "kickoff_et": "Sun 1:03 PM ET",
+   "home": "Washington Commanders",
+   "away": "Atlanta Falcons",
+   "game": "ATL @ WSH"
   },
   {
    "id": "d8cd12e7684fa2aa39f5b188ef6e62e0",
@@ -117,150 +117,6 @@
    "home": "Kansas City Chiefs",
    "away": "New England Patriots",
    "game": "NE @ KC"
-  },
-  {
-   "id": "3f226ec5402c6ec4d84a59be80c2fa67",
-   "commence": "2026-12-25T01:15:00Z",
-   "et_date": "2026-12-24",
-   "kickoff_et": "Thu 8:15 PM ET",
-   "home": "Philadelphia Eagles",
-   "away": "Houston Texans",
-   "game": "HOU @ PHI"
-  },
-  {
-   "id": "2828c07018dfafbe96aba205809cc7ac",
-   "commence": "2026-12-25T18:00:00Z",
-   "et_date": "2026-12-25",
-   "kickoff_et": "Fri 1:00 PM ET",
-   "home": "Chicago Bears",
-   "away": "Green Bay Packers",
-   "game": "GB @ CHI"
-  },
-  {
-   "id": "126f27c71e8130ef87de0d137e833d9b",
-   "commence": "2026-12-25T21:30:00Z",
-   "et_date": "2026-12-25",
-   "kickoff_et": "Fri 4:30 PM ET",
-   "home": "Denver Broncos",
-   "away": "Buffalo Bills",
-   "game": "BUF @ DEN"
-  },
-  {
-   "id": "f1af9705dbd2bbe4f1555f080ad06ba2",
-   "commence": "2026-12-26T01:15:00Z",
-   "et_date": "2026-12-25",
-   "kickoff_et": "Fri 8:15 PM ET",
-   "home": "Seattle Seahawks",
-   "away": "Los Angeles Rams",
-   "game": "LAR @ SEA"
-  },
-  {
-   "id": "ca8982dccb6c3ae01525800317287f02",
-   "commence": "2026-12-26T21:30:00Z",
-   "et_date": "2026-12-26",
-   "kickoff_et": "Sat 4:30 PM ET",
-   "home": "Indianapolis Colts",
-   "away": "Cincinnati Bengals",
-   "game": "CIN @ IND"
-  },
-  {
-   "id": "cf5cefa5556bcd0156bd394171ef6c8e",
-   "commence": "2026-12-27T01:00:00Z",
-   "et_date": "2026-12-26",
-   "kickoff_et": "Sat 8:00 PM ET",
-   "home": "Minnesota Vikings",
-   "away": "Washington Commanders",
-   "game": "WSH @ MIN"
-  },
-  {
-   "id": "8fd00347b6d77ce384d83cba814430d7",
-   "commence": "2026-12-27T18:00:00Z",
-   "et_date": "2026-12-27",
-   "kickoff_et": "Sun 1:00 PM ET",
-   "home": "New Orleans Saints",
-   "away": "Arizona Cardinals",
-   "game": "ARI @ NO"
-  },
-  {
-   "id": "bd13d00f06ad222b0a1b6ea4d0add763",
-   "commence": "2026-12-27T18:00:00Z",
-   "et_date": "2026-12-27",
-   "kickoff_et": "Sun 1:00 PM ET",
-   "home": "Atlanta Falcons",
-   "away": "Tampa Bay Buccaneers",
-   "game": "TB @ ATL"
-  },
-  {
-   "id": "0f23afce92c2f0af28973c0a7533763e",
-   "commence": "2026-12-27T18:00:00Z",
-   "et_date": "2026-12-27",
-   "kickoff_et": "Sun 1:00 PM ET",
-   "home": "Baltimore Ravens",
-   "away": "Cleveland Browns",
-   "game": "CLE @ BAL"
-  },
-  {
-   "id": "74cb0e112d069cdbda1671ae85531f43",
-   "commence": "2026-12-27T18:00:00Z",
-   "et_date": "2026-12-27",
-   "kickoff_et": "Sun 1:00 PM ET",
-   "home": "Pittsburgh Steelers",
-   "away": "Carolina Panthers",
-   "game": "CAR @ PIT"
-  },
-  {
-   "id": "29425f5c68826d615277cf9be2b82e00",
-   "commence": "2026-12-27T18:00:00Z",
-   "et_date": "2026-12-27",
-   "kickoff_et": "Sun 1:00 PM ET",
-   "home": "Las Vegas Raiders",
-   "away": "Tennessee Titans",
-   "game": "TEN @ LV"
-  },
-  {
-   "id": "fe2eb511d4c2da3a8e88b85b4f4e9f7e",
-   "commence": "2026-12-27T18:00:00Z",
-   "et_date": "2026-12-27",
-   "kickoff_et": "Sun 1:00 PM ET",
-   "home": "Miami Dolphins",
-   "away": "Los Angeles Chargers",
-   "game": "LAC @ MIA"
-  },
-  {
-   "id": "669a7b568c2a64f9a136dadb0eda1da8",
-   "commence": "2026-12-27T18:00:00Z",
-   "et_date": "2026-12-27",
-   "kickoff_et": "Sun 1:00 PM ET",
-   "home": "New York Jets",
-   "away": "New England Patriots",
-   "game": "NE @ NYJ"
-  },
-  {
-   "id": "fc7cce3ae7c73cc7151357829e11b6d5",
-   "commence": "2026-12-27T21:25:00Z",
-   "et_date": "2026-12-27",
-   "kickoff_et": "Sun 4:25 PM ET",
-   "home": "Kansas City Chiefs",
-   "away": "San Francisco 49ers",
-   "game": "SF @ KC"
-  },
-  {
-   "id": "b1c4ec04c3398a9efa25492000858384",
-   "commence": "2026-12-28T01:20:00Z",
-   "et_date": "2026-12-27",
-   "kickoff_et": "Sun 8:20 PM ET",
-   "home": "Dallas Cowboys",
-   "away": "Jacksonville Jaguars",
-   "game": "JAX @ DAL"
-  },
-  {
-   "id": "ca92c191ebf7361ea56f9bbc09a5f51b",
-   "commence": "2026-12-29T01:15:00Z",
-   "et_date": "2026-12-28",
-   "kickoff_et": "Mon 8:15 PM ET",
-   "home": "Detroit Lions",
-   "away": "New York Giants",
-   "game": "NYG @ DET"
   }
  ]
 }
