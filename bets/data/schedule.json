@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T07:18:37Z",
+ "updated": "2026-12-21T17:05:38Z",
  "events": [
   {
    "id": "b2759105c27a25289ea1938f290c50fd",
@@ -101,15 +101,6 @@
    "game": "CAR @ PIT"
   },
   {
-   "id": "29425f5c68826d615277cf9be2b82e00",
-   "commence": "2026-12-27T18:00:00Z",
-   "et_date": "2026-12-27",
-   "kickoff_et": "Sun 1:00 PM ET",
-   "home": "Las Vegas Raiders",
-   "away": "Tennessee Titans",
-   "game": "TEN @ LV"
-  },
-  {
    "id": "fe2eb511d4c2da3a8e88b85b4f4e9f7e",
    "commence": "2026-12-27T18:00:00Z",
    "et_date": "2026-12-27",
@@ -126,6 +117,15 @@
    "home": "New York Jets",
    "away": "New England Patriots",
    "game": "NE @ NYJ"
+  },
+  {
+   "id": "29425f5c68826d615277cf9be2b82e00",
+   "commence": "2026-12-27T21:05:00Z",
+   "et_date": "2026-12-27",
+   "kickoff_et": "Sun 4:05 PM ET",
+   "home": "Las Vegas Raiders",
+   "away": "Tennessee Titans",
+   "game": "TEN @ LV"
   },
   {
    "id": "fc7cce3ae7c73cc7151357829e11b6d5",
