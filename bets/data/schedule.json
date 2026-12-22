@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T11:58:49Z",
+ "updated": "2026-12-22T23:51:40Z",
  "events": [
   {
    "id": "3f226ec5402c6ec4d84a59be80c2fa67",
@@ -144,6 +144,150 @@
    "home": "Detroit Lions",
    "away": "New York Giants",
    "game": "NYG @ DET"
+  },
+  {
+   "id": "be268ce293cf4fad1c0c867a3ca4c257",
+   "commence": "2027-01-01T01:15:00Z",
+   "et_date": "2026-12-31",
+   "kickoff_et": "Thu 8:15 PM ET",
+   "home": "Cincinnati Bengals",
+   "away": "Baltimore Ravens",
+   "game": "BAL @ CIN"
+  },
+  {
+   "id": "c96a3e9e40569b4ed5a546dff131c61d",
+   "commence": "2027-01-02T21:30:00Z",
+   "et_date": "2027-01-02",
+   "kickoff_et": "Sat 4:30 PM ET",
+   "home": "Jacksonville Jaguars",
+   "away": "Washington Commanders",
+   "game": "WSH @ JAX"
+  },
+  {
+   "id": "67d842cb73300ef923959105698b63bb",
+   "commence": "2027-01-03T01:00:00Z",
+   "et_date": "2027-01-02",
+   "kickoff_et": "Sat 8:00 PM ET",
+   "home": "Los Angeles Chargers",
+   "away": "Kansas City Chiefs",
+   "game": "KC @ LAC"
+  },
+  {
+   "id": "e5dd9cc3fd5452d55c250949e946743d",
+   "commence": "2027-01-03T18:00:00Z",
+   "et_date": "2027-01-03",
+   "kickoff_et": "Sun 1:00 PM ET",
+   "home": "Atlanta Falcons",
+   "away": "New Orleans Saints",
+   "game": "NO @ ATL"
+  },
+  {
+   "id": "d9a186d988a3ede2a33e504f4890fe52",
+   "commence": "2027-01-03T18:00:00Z",
+   "et_date": "2027-01-03",
+   "kickoff_et": "Sun 1:00 PM ET",
+   "home": "Miami Dolphins",
+   "away": "Buffalo Bills",
+   "game": "BUF @ MIA"
+  },
+  {
+   "id": "b009f04b4f61b264a5163157c3439dc1",
+   "commence": "2027-01-03T18:00:00Z",
+   "et_date": "2027-01-03",
+   "kickoff_et": "Sun 1:00 PM ET",
+   "home": "Carolina Panthers",
+   "away": "Seattle Seahawks",
+   "game": "SEA @ CAR"
+  },
+  {
+   "id": "f2e03f9b857485bb13211ee0f5eb5935",
+   "commence": "2027-01-03T18:00:00Z",
+   "et_date": "2027-01-03",
+   "kickoff_et": "Sun 1:00 PM ET",
+   "home": "Cleveland Browns",
+   "away": "Indianapolis Colts",
+   "game": "IND @ CLE"
+  },
+  {
+   "id": "c8945d476449633912cf51a346ac98ca",
+   "commence": "2027-01-03T18:00:00Z",
+   "et_date": "2027-01-03",
+   "kickoff_et": "Sun 1:00 PM ET",
+   "home": "Dallas Cowboys",
+   "away": "New York Giants",
+   "game": "NYG @ DAL"
+  },
+  {
+   "id": "419106b9bcc9f7ef39cfc2d1ee9a3f87",
+   "commence": "2027-01-03T18:00:00Z",
+   "et_date": "2027-01-03",
+   "kickoff_et": "Sun 1:00 PM ET",
+   "home": "Tampa Bay Buccaneers",
+   "away": "Los Angeles Rams",
+   "game": "LAR @ TB"
+  },
+  {
+   "id": "bfe51fa0034c9d22a69ffd80e2d717f5",
+   "commence": "2027-01-03T18:00:00Z",
+   "et_date": "2027-01-03",
+   "kickoff_et": "Sun 1:00 PM ET",
+   "home": "New York Jets",
+   "away": "Minnesota Vikings",
+   "game": "MIN @ NYJ"
+  },
+  {
+   "id": "d0ffa5ed13cbd7610f9176041464404a",
+   "commence": "2027-01-03T18:00:00Z",
+   "et_date": "2027-01-03",
+   "kickoff_et": "Sun 1:00 PM ET",
+   "home": "Tennessee Titans",
+   "away": "Pittsburgh Steelers",
+   "game": "PIT @ TEN"
+  },
+  {
+   "id": "08abdb683fcb6d77f66baed136f47283",
+   "commence": "2027-01-03T21:05:00Z",
+   "et_date": "2027-01-03",
+   "kickoff_et": "Sun 4:05 PM ET",
+   "home": "Arizona Cardinals",
+   "away": "Las Vegas Raiders",
+   "game": "LV @ ARI"
+  },
+  {
+   "id": "e7820b1226edbb1ef1fddce6b20f963d",
+   "commence": "2027-01-03T21:05:00Z",
+   "et_date": "2027-01-03",
+   "kickoff_et": "Sun 4:05 PM ET",
+   "home": "San Francisco 49ers",
+   "away": "Philadelphia Eagles",
+   "game": "PHI @ SF"
+  },
+  {
+   "id": "12089441cea51add4694cdde98b4a5b7",
+   "commence": "2027-01-03T21:25:00Z",
+   "et_date": "2027-01-03",
+   "kickoff_et": "Sun 4:25 PM ET",
+   "home": "Chicago Bears",
+   "away": "Detroit Lions",
+   "game": "DET @ CHI"
+  },
+  {
+   "id": "f62dba1e231083f489c391271a1f171c",
+   "commence": "2027-01-04T01:20:00Z",
+   "et_date": "2027-01-03",
+   "kickoff_et": "Sun 8:20 PM ET",
+   "home": "New England Patriots",
+   "away": "Denver Broncos",
+   "game": "DEN @ NE"
+  },
+  {
+   "id": "37bc346543da471e067b695b862ccfe9",
+   "commence": "2027-01-05T01:15:00Z",
+   "et_date": "2027-01-04",
+   "kickoff_et": "Mon 8:15 PM ET",
+   "home": "Green Bay Packers",
+   "away": "Houston Texans",
+   "game": "HOU @ GB"
   }
  ]
 }
