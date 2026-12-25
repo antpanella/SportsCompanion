@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-22T23:51:40Z",
+ "updated": "2026-12-25T03:26:27Z",
  "events": [
   {
    "id": "3f226ec5402c6ec4d84a59be80c2fa67",
-   "commence": "2026-12-25T01:15:00Z",
+   "commence": "2026-12-25T01:15:54Z",
    "et_date": "2026-12-24",
    "kickoff_et": "Thu 8:15 PM ET",
    "home": "Philadelphia Eagles",
@@ -254,15 +254,6 @@
    "game": "LV @ ARI"
   },
   {
-   "id": "e7820b1226edbb1ef1fddce6b20f963d",
-   "commence": "2027-01-03T21:05:00Z",
-   "et_date": "2027-01-03",
-   "kickoff_et": "Sun 4:05 PM ET",
-   "home": "San Francisco 49ers",
-   "away": "Philadelphia Eagles",
-   "game": "PHI @ SF"
-  },
-  {
    "id": "12089441cea51add4694cdde98b4a5b7",
    "commence": "2027-01-03T21:25:00Z",
    "et_date": "2027-01-03",
@@ -279,15 +270,6 @@
    "home": "New England Patriots",
    "away": "Denver Broncos",
    "game": "DEN @ NE"
-  },
-  {
-   "id": "37bc346543da471e067b695b862ccfe9",
-   "commence": "2027-01-05T01:15:00Z",
-   "et_date": "2027-01-04",
-   "kickoff_et": "Mon 8:15 PM ET",
-   "home": "Green Bay Packers",
-   "away": "Houston Texans",
-   "game": "HOU @ GB"
   }
  ]
 }
