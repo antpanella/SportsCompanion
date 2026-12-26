@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-26T08:56:48Z",
+ "updated": "2026-12-26T23:07:49Z",
  "events": [
   {
    "id": "ca8982dccb6c3ae01525800317287f02",
-   "commence": "2026-12-26T21:30:00Z",
+   "commence": "2026-12-26T21:32:44Z",
    "et_date": "2026-12-26",
-   "kickoff_et": "Sat 4:30 PM ET",
+   "kickoff_et": "Sat 4:32 PM ET",
    "home": "Indianapolis Colts",
    "away": "Cincinnati Bengals",
    "game": "CIN @ IND"
@@ -110,15 +110,6 @@
    "game": "NYG @ DET"
   },
   {
-   "id": "be268ce293cf4fad1c0c867a3ca4c257",
-   "commence": "2027-01-01T01:15:00Z",
-   "et_date": "2026-12-31",
-   "kickoff_et": "Thu 8:15 PM ET",
-   "home": "Cincinnati Bengals",
-   "away": "Baltimore Ravens",
-   "game": "BAL @ CIN"
-  },
-  {
    "id": "c96a3e9e40569b4ed5a546dff131c61d",
    "commence": "2027-01-02T21:30:00Z",
    "et_date": "2027-01-02",
@@ -162,15 +153,6 @@
    "home": "Carolina Panthers",
    "away": "Seattle Seahawks",
    "game": "SEA @ CAR"
-  },
-  {
-   "id": "f2e03f9b857485bb13211ee0f5eb5935",
-   "commence": "2027-01-03T18:00:00Z",
-   "et_date": "2027-01-03",
-   "kickoff_et": "Sun 1:00 PM ET",
-   "home": "Cleveland Browns",
-   "away": "Indianapolis Colts",
-   "game": "IND @ CLE"
   },
   {
    "id": "c8945d476449633912cf51a346ac98ca",
