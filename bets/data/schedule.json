@@ -1,20 +1,11 @@
 {
- "updated": "2026-12-25T22:12:12Z",
+ "updated": "2026-12-26T02:24:23Z",
  "events": [
   {
-   "id": "126f27c71e8130ef87de0d137e833d9b",
-   "commence": "2026-12-25T21:40:27Z",
-   "et_date": "2026-12-25",
-   "kickoff_et": "Fri 4:40 PM ET",
-   "home": "Denver Broncos",
-   "away": "Buffalo Bills",
-   "game": "BUF @ DEN"
-  },
-  {
    "id": "f1af9705dbd2bbe4f1555f080ad06ba2",
-   "commence": "2026-12-26T01:15:00Z",
+   "commence": "2026-12-26T01:16:01Z",
    "et_date": "2026-12-25",
-   "kickoff_et": "Fri 8:15 PM ET",
+   "kickoff_et": "Fri 8:16 PM ET",
    "home": "Seattle Seahawks",
    "away": "Los Angeles Rams",
    "game": "LAR @ SEA"
@@ -164,15 +155,6 @@
    "game": "NO @ ATL"
   },
   {
-   "id": "b009f04b4f61b264a5163157c3439dc1",
-   "commence": "2027-01-03T18:00:00Z",
-   "et_date": "2027-01-03",
-   "kickoff_et": "Sun 1:00 PM ET",
-   "home": "Carolina Panthers",
-   "away": "Seattle Seahawks",
-   "game": "SEA @ CAR"
-  },
-  {
    "id": "f2e03f9b857485bb13211ee0f5eb5935",
    "commence": "2027-01-03T18:00:00Z",
    "et_date": "2027-01-03",
@@ -189,15 +171,6 @@
    "home": "Dallas Cowboys",
    "away": "New York Giants",
    "game": "NYG @ DAL"
-  },
-  {
-   "id": "419106b9bcc9f7ef39cfc2d1ee9a3f87",
-   "commence": "2027-01-03T18:00:00Z",
-   "et_date": "2027-01-03",
-   "kickoff_et": "Sun 1:00 PM ET",
-   "home": "Tampa Bay Buccaneers",
-   "away": "Los Angeles Rams",
-   "game": "LAR @ TB"
   },
   {
    "id": "bfe51fa0034c9d22a69ffd80e2d717f5",
