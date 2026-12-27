@@ -1,15 +1,6 @@
 {
- "updated": "2026-12-27T02:37:29Z",
+ "updated": "2026-12-27T09:29:30Z",
  "events": [
-  {
-   "id": "cf5cefa5556bcd0156bd394171ef6c8e",
-   "commence": "2026-12-27T01:10:26Z",
-   "et_date": "2026-12-26",
-   "kickoff_et": "Sat 8:10 PM ET",
-   "home": "Minnesota Vikings",
-   "away": "Washington Commanders",
-   "game": "WSH @ MIN"
-  },
   {
    "id": "8fd00347b6d77ce384d83cba814430d7",
    "commence": "2026-12-27T18:00:00Z",
@@ -110,6 +101,15 @@
    "game": "BAL @ CIN"
   },
   {
+   "id": "c96a3e9e40569b4ed5a546dff131c61d",
+   "commence": "2027-01-02T21:30:00Z",
+   "et_date": "2027-01-02",
+   "kickoff_et": "Sat 4:30 PM ET",
+   "home": "Jacksonville Jaguars",
+   "away": "Washington Commanders",
+   "game": "WSH @ JAX"
+  },
+  {
    "id": "67d842cb73300ef923959105698b63bb",
    "commence": "2027-01-03T01:00:00Z",
    "et_date": "2027-01-02",
@@ -171,6 +171,15 @@
    "home": "Tampa Bay Buccaneers",
    "away": "Los Angeles Rams",
    "game": "LAR @ TB"
+  },
+  {
+   "id": "bfe51fa0034c9d22a69ffd80e2d717f5",
+   "commence": "2027-01-03T18:00:00Z",
+   "et_date": "2027-01-03",
+   "kickoff_et": "Sun 1:00 PM ET",
+   "home": "New York Jets",
+   "away": "Minnesota Vikings",
+   "game": "MIN @ NYJ"
   },
   {
    "id": "d0ffa5ed13cbd7610f9176041464404a",
