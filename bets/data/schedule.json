@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-28T08:19:19Z",
+ "updated": "2026-12-29T02:34:10Z",
  "events": [
   {
    "id": "ca92c191ebf7361ea56f9bbc09a5f51b",
-   "commence": "2026-12-29T01:15:00Z",
+   "commence": "2026-12-29T01:15:55Z",
    "et_date": "2026-12-28",
    "kickoff_et": "Mon 8:15 PM ET",
    "home": "Detroit Lions",
@@ -74,15 +74,6 @@
    "game": "IND @ CLE"
   },
   {
-   "id": "c8945d476449633912cf51a346ac98ca",
-   "commence": "2027-01-03T18:00:00Z",
-   "et_date": "2027-01-03",
-   "kickoff_et": "Sun 1:00 PM ET",
-   "home": "Dallas Cowboys",
-   "away": "New York Giants",
-   "game": "NYG @ DAL"
-  },
-  {
    "id": "419106b9bcc9f7ef39cfc2d1ee9a3f87",
    "commence": "2027-01-03T18:00:00Z",
    "et_date": "2027-01-03",
@@ -126,15 +117,6 @@
    "home": "San Francisco 49ers",
    "away": "Philadelphia Eagles",
    "game": "PHI @ SF"
-  },
-  {
-   "id": "12089441cea51add4694cdde98b4a5b7",
-   "commence": "2027-01-03T21:25:00Z",
-   "et_date": "2027-01-03",
-   "kickoff_et": "Sun 4:25 PM ET",
-   "home": "Chicago Bears",
-   "away": "Detroit Lions",
-   "game": "DET @ CHI"
   },
   {
    "id": "f62dba1e231083f489c391271a1f171c",
